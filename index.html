@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>제주도 가족 여행 계획서</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- 일러스트 느낌에 최적화된 귀여운 폰트들 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gamja+Flower&family=Nanum+Pen+Script&family=Comfortaa:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. 디자인 셋업 */
+        * { box-sizing: border-box; }
+        p { margin: 0 0 15px 0; }
+        body {
+            background-color: #f0f4f8;
+            display: grid;
+            gap: 20px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            place-items: center;
+            padding: 40px 0;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #FFFBEB; 
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            font-family: 'Gamja Flower', cursive; /* 메인 글씨체를 손글씨 느낌으로 변경 */
+            overflow: hidden;
+            position: relative;
+            padding: 60px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 일러스트 느낌의 배경 장식 */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: #BAE6FD; 
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .slide-container::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            background: #FED7AA; 
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.5;
+        }
+
+        .slide-container > * { position: relative; z-index: 1; }
+
+        /* 2. 타이포그래피 커스텀 */
+        h1, h2, h3 { 
+            font-family: 'Gaegu', cursive; /* 제목 폰트 변경 */
+            color: #1E293B; 
+            margin: 0;
+        }
+        h1 { 
+            font-size: 95px; 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+            text-align: center;
+            color: #065F46;
+            text-shadow: 3px 3px 0px #A7F3D0; /* 텍스트에 입체감 부여 */
+        }
+        .slide-title { 
+            font-size: 65px; 
+            color: #C2410C; 
+            margin-bottom: 30px; 
+            text-align: left; 
+            width: 100%; 
+            font-weight: 700;
+            font-family: 'Gaegu', cursive;
+        }
+        h3 { 
+            font-size: 42px; 
+            margin-bottom: 15px; 
+            color: #0369A1; 
+            font-family: 'Gaegu', cursive;
+        }
+        p, li, .subtitle { 
+            font-size: 30px; 
+            color: #475569; 
+            line-height: 1.4; 
+        }
+
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 3. 레이아웃 시스템 */
+        .title-layout { text-align: center; }
+        .subtitle { 
+            margin-top: 20px; 
+            font-weight: 500; 
+            font-size: 36px;
+            color: #059669;
+        }
+
+        .section-title-layout { text-align: center; }
+        .section-title-layout h2 { 
+            font-size: 130px; 
+            color: #0EA5E9; 
+            text-shadow: 4px 4px 0px #BAE6FD;
+        }
+        .section-title-layout hr { 
+            border: none; 
+            height: 12px; 
+            width: 180px; 
+            background: #FCD34D; 
+            border-radius: 10px; 
+            margin: 20px auto; 
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .image-wrapper {
+            border-radius: 50px; /* 더 둥글게 */
+            overflow: hidden;
+            height: 450px;
+            border: 12px solid #FFF;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transform: rotate(-2deg); /* 일러스트스러운 삐딱한 각도 */
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .tiled-content { display: flex; gap: 30px; width: 100%; }
+        .tile {
+            flex: 1;
+            background: #FFF;
+            padding: 40px;
+            border-radius: 40px;
+            text-align: center;
+            border: 3px dashed #CBD5E1; /* 점선 테두리로 변경 */
+        }
+        .tile .icon { font-size: 70px; color: #FB923C; margin-bottom: 20px; }
+
+        /* Bleed Image Right */
+        .slide-container.bleed-image-layout { 
+            display: grid; 
+            grid-template-columns: repeat(2, minmax(0, 1fr)); 
+            padding: 0; 
+            align-items: start;
+        }
+        .bleed-text-side { padding: 80px 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .image-container { height: 720px; overflow: hidden; }
+        .bleed-image-side { height: 720px; width: 100%; object-fit: cover; }
+
+        /* Timeline */
+        .timeline-layout { position: relative; width: 100%; display: flex; justify-content: space-between; align-items: flex-start; margin-top: 80px; }
+        .timeline-line { position: absolute; top: 45px; left: 0; width: 100%; height: 8px; background: #FEF3C7; z-index: 0; }
+        .timeline-item { flex: 1; text-align: center; position: relative; z-index: 1; }
+        .timeline-dot { width: 40px; height: 40px; background: #F59E0B; border-radius: 50%; margin: 25px auto; border: 8px solid #FFF; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .timeline-item h3 { color: #0EA5E9; font-size: 32px; }
+
+        /* Q&A */
+        .qa-layout h2 { font-size: 140px; color: #FB923C; text-shadow: 5px 5px 0px #FFEDD5; }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Title_Slide -->
+<div class="slide-container" id="slide1">
+    <div class="title-layout">
+        <div class="image-wrapper" style="width: 450px; height: 320px; margin: 0 auto 30px; transform: rotate(2deg);">
+            <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&q=80&w=800" alt="제주도 풍경">
+        </div>
+        <h1>제주도 3박 4일<br>가족 여행 이야기</h1>
+        <p class="subtitle">우리 가족의 소중한 추억 만들기</p>
+    </div>
+</div>
+
+<!-- Slide 2: Section_Title - Day 1 -->
+<div class="slide-container" id="slide2">
+    <div class="section-title-layout">
+        <h2>Day 1</h2>
+        <hr>
+        <p style="font-size: 40px; color: #0284C7;">안녕, 푸른 바다야!</p>
+    </div>
+</div>
+
+<!-- Slide 3: Day 1 Details -->
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">에메랄드빛 바다 산책</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>협재 & 금능 해변</h3>
+                <p>바닥이 비치는 투명한 바다와 하얀 모래사장!</p>
+                <p>아이들은 모래성을 쌓고, 부모님은 멋진 바다를 배경으로 찰칵!</p>
+                <p><b>냠냠:</b> 고소한 보말칼국수 한 그릇</p>
+            </div>
+            <div class="image-wrapper">
+                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&q=80&w=800" alt="협재 해변">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Day 1 Evening -->
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">든든한 저녁 파티</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-piggy-bank"></i></div>
+                <h3>흑돼지 꿀맛</h3>
+                <p>지글지글 고소한 흑돼지 구이로 온 가족 배불리 먹기</p>
+            </div>
+            <div class="tile">
+                <div class="icon"><i class="fa-solid fa-moon"></i></div>
+                <h3>밤바다 낭만</h3>
+                <p>시원한 밤공기 마시며 도란도란 이야기 나누기</p>
+            </div>
+        </div>
+        <div class="image-wrapper" style="margin-top: 30px; height: 230px; transform: rotate(1deg);">
+            <img src="https://images.unsplash.com/photo-1621919052163-4428cd14e195?auto=format&fit=crop&q=80&w=800" alt="제주 흑돼지">
+        </div>
+    </div>
+</div>
+
+<!-- Slide 5: Day 2 -->
+<div class="slide-container" id="slide5">
+    <div class="section-title-layout">
+        <h2 style="color: #F59E0B;">Day 2</h2>
+        <hr style="background: #34D399;">
+        <p style="font-size: 40px; color: #059669;">꽃향기 따라 걷는 길</p>
+    </div>
+</div>
+
+<!-- Slide 6: Day 2 Flowers -->
+<div class="slide-container bleed-image-layout" id="slide6">
+    <div class="bleed-text-side">
+        <h2 class="slide-title" style="margin-bottom: 20px; color: #059669;">알록달록 정원 여행</h2>
+        <h3>카멜리아 힐</h3>
+        <p>예쁜 꽃들이 가득한 숲길에서 우리 가족 힐링 타임.</p>
+        <p><b>신기한 체험:</b> 눈부신 미디어 아트 세상, 아르떼뮤지엄 구경하기!</p>
+    </div>
+    <div class="image-container">
+        <img class="bleed-image-side" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&q=80&w=800" alt="카멜리아힐 정원">
+    </div>
+</div>
+
+<!-- Slide 7: Day 2 Seogwipo -->
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">서귀포의 맛과 재미</h2>
+    <div class="content-area">
+        <div class="tiled-content">
+            <div class="tile" style="border-color: #A7F3D0;">
+                <div class="icon"><i class="fa-solid fa-fish-fins"></i></div>
+                <h3>은갈치 요리</h3>
+                <p>입안에서 사르르 녹는 부드러운 갈치 조림과 구이</p>
+            </div>
+            <div class="tile" style="border-color: #A7F3D0;">
+                <div class="icon"><i class="fa-solid fa-basket-shopping"></i></div>
+                <h3>올레시장 구경</h3>
+                <p>달콤한 오메기떡이랑 상큼한 귤 주스 먹어보기</p>
+            </div>
+        </div>
+        <div class="image-wrapper" style="margin-top: 30px; height: 230px; transform: rotate(-1deg);">
+            <img src="https://images.unsplash.com/photo-1534422298391-e4f8c170db06?auto=format&fit=crop&q=80&w=800" alt="서귀포 시장">
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: Day 3 -->
+<div class="slide-container" id="slide8">
+    <div class="section-title-layout">
+        <h2 style="color: #6366F1;">Day 3</h2>
+        <hr style="background: #F472B6;">
+        <p style="font-size: 40px; color: #DB2777;">웅장한 자연 속으로</p>
+    </div>
+</div>
+
+<!-- Slide 9: Day 3 Seongsan -->
+<div class="slide-container" id="slide9">
+    <h2 class="slide-title" style="color: #DB2777;">동쪽 바다의 선물</h2>
+    <div class="content-area">
+        <div class="two-column">
+            <div>
+                <h3>성산일출봉</h3>
+                <p>커다란 왕관 모양의 멋진 산을 배경으로 사진 찍기!</p>
+                <p>아이들이 너무 좋아하는 스누피 가든에서 귀여운 캐릭터들과 놀아요.</p>
+                <p><b>우와!:</b> 넓은 잔디밭에서 뛰어놀기</p>
+            </div>
+            <div class="image-wrapper" style="transform: rotate(2deg);">
+                <img src="https://images.unsplash.com/photo-1590060828471-70f9da73121d?auto=format&fit=crop&q=80&w=800" alt="성산일출봉">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: Day 4 -->
+<div class="slide-container" id="slide10">
+    <div class="section-title-layout">
+        <h2 style="color: #10B981;">Day 4</h2>
+        <hr style="background: #60A5FA;">
+        <p style="font-size: 40px; color: #2563EB;">촉촉한 숲의 향기</p>
+    </div>
+</div>
+
+<!-- Slide 11: Journey Summary -->
+<div class="slide-container" id="slide11">
+    <h2 class="slide-title">우리의 즐거웠던 시간들</h2>
+    <div class="content-area">
+        <div class="timeline-layout">
+            <div class="timeline-line"></div>
+            <div class="timeline-item">
+                <h3>1일차</h3>
+                <div class="timeline-dot"></div>
+                <p>푸른 바다</p>
+            </div>
+            <div class="timeline-item">
+                <h3>2일차</h3>
+                <div class="timeline-dot"></div>
+                <p>꽃과 시장</p>
+            </div>
+            <div class="timeline-item">
+                <h3>3일차</h3>
+                <div class="timeline-dot"></div>
+                <p>멋진 산과 정원</p>
+            </div>
+            <div class="timeline-item">
+                <h3>4일차</h3>
+                <div class="timeline-dot"></div>
+                <p>초록 숲 산책</p>
+            </div>
+        </div>
+        <div class="image-wrapper" style="margin-top: 50px; height: 250px; transform: rotate(0deg); border-width: 8px;">
+            <img src="https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&q=80&w=800" alt="숲길 산책">
+        </div>
+    </div>
+</div>
+
+<!-- Slide 12: Q&A -->
+<div class="slide-container" id="slide12" style="background-color: #ECFDF5;">
+    <div class="qa-layout">
+        <h2 style="font-family: 'Nanum Pen Script', cursive; font-size: 160px;">또 만나요, 제주!</h2>
+        <p class="subtitle" style="font-size: 45px;">사랑하는 우리 가족, 행복한 여행 되세요!</p>
+        <div style="margin-top: 30px; color: #EF4444; font-size: 80px;">
+            <i class="fa-solid fa-face-smile-wink"></i> <i class="fa-solid fa-heart"></i>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
